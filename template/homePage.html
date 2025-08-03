@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Awesome Website</title>
+    <link rel="stylesheet" href="{% static 'css/homePage.css' %}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="/feedback/">Experiment</a></li>
+            <li><a href="/calculator/">More</a></li>
+            <li><a href="marksheet/">Marksheet</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="container">
+            <h1>Welcome to My Website</h1>
+            <p>This is a simple website using HTML, CSS, and JavaScript.</p>
+            <button onclick="changeBackground()">Change Background Color</button>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2>Image Gallery</h2>
+        <div class="gallery">
+            <img src="/static/img/n1.jpeg" alt="Image 1">
+            <img src="/static/img/n2.jpeg" alt="Image 2">
+            <img src="/static/img/n3.jpeg" alt="Image 3">
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <!-- <form onsubmit="return submitForm()"> -->
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="myName" placeholder="Your Name" required>
+            <input type="email" name="myEmail"  placeholder="Your Email" required>
+            <textarea placeholder="Your Message" name="myMsg" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+        <p id="message"></p>
+    </section>
+
+    <script src="/static/js/homePage.js"></script>
+</body>
+</html>
